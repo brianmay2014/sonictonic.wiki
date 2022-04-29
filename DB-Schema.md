@@ -4,9 +4,6 @@
 
 
 
-//// -- LEVEL 1
-//// -- Tables and References
-
 Table users {
   id serial [pk, increment]
   username varchar(30)
