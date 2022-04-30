@@ -1,8 +1,12 @@
 
-![Screen Shot 2022-04-29 at 11 31 12 AM](https://user-images.githubusercontent.com/95456194/166003840-7042b76d-8c78-4d46-bb32-c0fbd9934b24.png)
+<img width="1099" alt="Screen Shot 2022-04-30 at 4 23 14 PM" src="https://user-images.githubusercontent.com/95456194/166125833-995d87f0-01f0-4101-88da-84054957ecd9.png">
 
 
 
+
+
+//// -- LEVEL 1
+//// -- Tables and References
 
 Table users {
   id serial [pk, increment]
@@ -26,6 +30,7 @@ Table songs {
   id serial [pk, increment]
   userId int
   url varchar
+  albumId int
   title varchar
   createdAt timestamp
   updatedAt timestamp
@@ -80,3 +85,5 @@ Ref: "songs"."id" < "joinSongsPlaylists"."songId"
 Ref: "users"."id" < "likes"."userId"
 
 Ref: "songs"."id" < "likes"."songId"
+
+Ref: "albums"."id" < "songs"."albumId"
