@@ -1,78 +1,81 @@
 
-<img width="1089" alt="Screen Shot 2022-04-30 at 4 28 01 PM" src="https://user-images.githubusercontent.com/95456194/166125902-025a9dbc-ee5c-4b76-9d99-6e2b6e803e13.png">
+![Screen Shot 2022-05-02 at 8 49 26 AM](https://user-images.githubusercontent.com/95456194/166265050-7a73f48e-6358-4660-b3fa-dcef5e8d3332.png)
 
 
 
-//// -- LEVEL 1
-//// -- Tables and References
+
+//// -- LEVEL 1 //// -- Tables and References
 
 Table users {
-  id serial [pk, increment]
+  id serial
   username varchar(30)
   email carchar(256)
   hashedPassword string
   createdAt timestamp
   updatedAt timestamp
+  
 }
 
 Table albums {
-  id serial [pk, increment]
-  userId int
-  title varchar
-  imageUrl varchar
-  createdAt timestamp
-  updatedAt timestamp
+id serial
+userId int
+albumName varchar
+imageUrl varchar
+createdAt timestamp
+updatedAt timestamp
+  
 }
 
 Table songs {
-  id serial [pk, increment]
-  userId int
-  url varchar
-  albumId int
-  genreId int
-  title varchar
-  createdAt timestamp
-  updatedAt timestamp
+id serial [pk, increment]
+userId int
+url varchar
+albumId int
+genreId int
+songName varchar
+createdAt timestamp
+updatedAt timestamp
 }
 
 Table comments {
-  id serial [pk, increment]
-  userId int
-  songId int
-  body text
-  createdAt timestamp
-  updatedAt timestamp
+id serial
+userId int
+songId int
+body text
+createdAt timestamp
+updatedAt timestamp
 }
 
 // many to many with songs
 Table playlists {
-  id serial [pk, increment]
-  userId int
-  title varchar(50)
-  createdAt timestamp
-  updatedAt timestamp
+id serial
+userId int
+playlistName varchar(50)
+createdAt timestamp
+updatedAt timestamp
 }
 
 Table joinSongsPlaylists {
-  id serial
-  songId int
-  playlistId int
+id serial
+songId int
+playlistId int
+  
 }
 
 Table likes {
-  id serial
-  userId int
-  songId int
-  like boolean
+id serial
+userId int
+songId int
+like boolean
+  
 }
 
 Table genre {
-  id serial
-  name varchar
+id serial
+genreName varchar
 }
 
 Ref: "users"."id" < "albums"."userId"
-
 
 Ref: "users"."id" < "songs"."userId"
 
